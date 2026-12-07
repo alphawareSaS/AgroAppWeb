@@ -172,13 +172,15 @@
         "addon_users": "Usuarios o fincas adicionales: escríbenos por WhatsApp y te cotizamos.",
         "optional_title": "Servicios opcionales",
         "optional_ai_upload": "Carga masiva con IA: incluida en todos los planes",
-        "optional_digitization": "Digitalización de cuadernos: desde $200.000",
-        "optional_training": "Capacitación presencial en finca: desde $250.000",
-        "optional_support": "Soporte prioritario: $49.900 al mes",
+        "optional_digitization": "Digitalización de cuadernos: desde {{price}}",
+        "optional_training": "Capacitación presencial en finca: desde {{price}}",
+        "optional_support": "Soporte prioritario: {{price}} al mes",
         "cta_start": "Probar gratis",
         "cta_quote": "Cotizar plan Corporativo",
         "free_price": "Gratis",
-        "quote": "Cotización"
+        "quote": "Cotización",
+        "currency_label": "Ver precios en",
+        "note_usd": "Valores en dólares de referencia, calculados con una tasa aproximada de {{rate}} pesos colombianos por dólar. El valor final puede variar según la tasa de cambio."
     },
     "caribe": {
         "title_start": "Diseñada para el",

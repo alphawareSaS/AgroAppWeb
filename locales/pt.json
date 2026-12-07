@@ -172,13 +172,15 @@
         "addon_users": "Usuários ou fazendas adicionais: fale conosco pelo WhatsApp e fazemos a cotação.",
         "optional_title": "Serviços opcionais",
         "optional_ai_upload": "Carga em massa com IA: incluída em todos os planos",
-        "optional_digitization": "Digitalização de cadernos: a partir de $200.000 COP",
-        "optional_training": "Treinamento presencial na fazenda: a partir de $250.000 COP",
-        "optional_support": "Suporte prioritário: $49.900 COP/mês",
+        "optional_digitization": "Digitalização de cadernos: a partir de {{price}}",
+        "optional_training": "Treinamento presencial na fazenda: a partir de {{price}}",
+        "optional_support": "Suporte prioritário: {{price}}/mês",
         "cta_start": "Experimente grátis",
         "cta_quote": "Cotar plano Corporativo",
         "free_price": "Grátis",
-        "quote": "Cotação"
+        "quote": "Cotação",
+        "currency_label": "Ver preços em",
+        "note_usd": "Valores em dólares de referência, calculados com uma taxa aproximada de {{rate}} pesos colombianos por dólar. O valor final pode variar conforme a taxa de câmbio."
     },
     "caribe": {
         "title_start": "Projetado para o",

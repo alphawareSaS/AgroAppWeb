@@ -172,13 +172,15 @@
         "addon_users": "Extra users or farms: message us on WhatsApp for a quote.",
         "optional_title": "Optional services",
         "optional_ai_upload": "AI bulk upload: included in every plan",
-        "optional_digitization": "Notebook digitization: from $200,000 COP",
-        "optional_training": "On-site training: from $250,000 COP",
-        "optional_support": "Priority support: $49,900 COP/month",
+        "optional_digitization": "Notebook digitization: from {{price}}",
+        "optional_training": "On-site training: from {{price}}",
+        "optional_support": "Priority support: {{price}}/month",
         "cta_start": "Try it free",
         "cta_quote": "Get a Corporate quote",
         "free_price": "Free",
-        "quote": "Quote"
+        "quote": "Quote",
+        "currency_label": "Show prices in",
+        "note_usd": "US dollar amounts are for reference, using an approximate rate of {{rate}} Colombian pesos per dollar. The final amount may vary with the exchange rate."
     },
     "caribe": {
         "title_start": "Designed for",

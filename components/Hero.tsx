@@ -99,15 +99,25 @@ const Hero: React.FC = () => {
               <StoreBadges className="justify-center lg:justify-start" />
             </div>
 
-            <div className="flex items-center justify-center lg:justify-start gap-6 sm:gap-10 pt-4 opacity-70">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 sm:gap-x-10 gap-y-4 pt-4 opacity-70">
               <div className="flex flex-col">
                 <span className="text-3xl font-black text-emerald-900">{t('hero.stat_offline_value')}</span>
                 <span className="text-xs uppercase tracking-widest font-bold text-gray-400">{t('hero.stat_offline')}</span>
               </div>
               <div className="w-px h-10 bg-gray-200"></div>
               <div className="flex flex-col">
-                <span className="text-3xl font-black text-emerald-900">+30</span>
+                <span className="text-3xl font-black text-emerald-900">+280</span>
                 <span className="text-xs uppercase tracking-widest font-bold text-gray-400">{t('hero.stat_producers')}</span>
+              </div>
+              <div className="w-px h-10 bg-gray-200"></div>
+              <div className="flex flex-col">
+                <span className="text-3xl font-black text-emerald-900">+70</span>
+                <span className="text-xs uppercase tracking-widest font-bold text-gray-400">{t('hero.stat_with_cattle')}</span>
+              </div>
+              <div className="w-px h-10 bg-gray-200"></div>
+              <div className="flex flex-col">
+                <span className="text-3xl font-black text-emerald-900">+180</span>
+                <span className="text-xs uppercase tracking-widest font-bold text-gray-400">{t('hero.stat_active')}</span>
               </div>
             </div>
           </div>

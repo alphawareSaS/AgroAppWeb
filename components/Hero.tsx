@@ -2,12 +2,15 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppDownload } from '../hooks/useAppDownload';
+import { usePublicStats } from '../hooks/usePublicStats';
+import { roundDownForMoreThan } from '../services/statsService';
 import { DOWNLOAD_SECTION_ID } from '../services/appStores';
 import LeadForm from './LeadForm';
 import StoreBadges from './StoreBadges';
 
 const Hero: React.FC = () => {
   const { t } = useTranslation();
+  const stats = usePublicStats();
   const { os, downloadHref } = useAppDownload();
 
   return (
@@ -102,10 +105,10 @@ const Hero: React.FC = () => {
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-5 pt-4 opacity-70 text-center lg:text-left">
               {[
                 { value: t('hero.stat_offline_value'), label: t('hero.stat_offline') },
-                { value: '+280', label: t('hero.stat_producers') },
-                { value: '+70', label: t('hero.stat_with_cattle') },
-                { value: '+180', label: t('hero.stat_active') },
-                { value: '16', label: t('hero.stat_countries') },
+                { value: `+${roundDownForMoreThan(stats.registrados)}`, label: t('hero.stat_producers') },
+                { value: `+${roundDownForMoreThan(stats.con_ganado)}`, label: t('hero.stat_with_cattle') },
+                { value: `+${roundDownForMoreThan(stats.activos_30d)}`, label: t('hero.stat_active') },
+                { value: String(stats.paises), label: t('hero.stat_countries') },
               ].map((stat) => (
                 <div key={stat.label} className="flex flex-col gap-1">
                   <span className="text-2xl sm:text-3xl font-black text-emerald-900">{stat.value}</span>

@@ -3,8 +3,6 @@ import { supabase } from './supabaseClient';
 /** Totales públicos que devuelve la función portada_cifras() de Supabase. */
 export interface PublicStats {
   registrados: number;
-  con_ganado: number;
-  activos_30d: number;
   animales: number;
   paises: number;
 }
@@ -15,15 +13,13 @@ export interface PublicStats {
  */
 export const FALLBACK_STATS: PublicStats = {
   registrados: 290,
-  con_ganado: 71,
-  activos_30d: 185,
   animales: 506,
   paises: 16,
 };
 
 /**
  * Redondea hacia abajo a la decena anterior para poder decir "más de":
- * 290 → 280, 71 → 70, 185 → 180. Por debajo de 10 deja el número tal cual.
+ * 290 → 280, 506 → 500. Por debajo de 10 deja el número tal cual.
  */
 export const roundDownForMoreThan = (n: number): number =>
   n <= 10 ? n : Math.floor((n - 1) / 10) * 10;
@@ -43,8 +39,6 @@ export async function fetchPublicStats(): Promise<PublicStats | null> {
     if (!row) return null;
     const stats = {
       registrados: toNumber(row.registrados),
-      con_ganado: toNumber(row.con_ganado),
-      activos_30d: toNumber(row.activos_30d),
       animales: toNumber(row.animales),
       paises: toNumber(row.paises),
     };

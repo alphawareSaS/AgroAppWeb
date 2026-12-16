@@ -102,12 +102,11 @@ const Hero: React.FC = () => {
               <StoreBadges className="justify-center lg:justify-start" />
             </div>
 
-            <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-5 pt-4 opacity-70 text-center lg:text-left">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-5 pt-4 opacity-70 text-center lg:text-left">
               {[
                 { value: t('hero.stat_offline_value'), label: t('hero.stat_offline') },
                 { value: `+${roundDownForMoreThan(stats.registrados)}`, label: t('hero.stat_producers') },
-                { value: `+${roundDownForMoreThan(stats.con_ganado)}`, label: t('hero.stat_with_cattle') },
-                { value: `+${roundDownForMoreThan(stats.activos_30d)}`, label: t('hero.stat_active') },
+                { value: `+${roundDownForMoreThan(stats.animales)}`, label: t('hero.stat_animals') },
                 { value: String(stats.paises), label: t('hero.stat_countries') },
               ].map((stat) => (
                 <div key={stat.label} className="flex flex-col gap-1">

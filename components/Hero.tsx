@@ -2,12 +2,15 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppDownload } from '../hooks/useAppDownload';
+import { usePublicStats } from '../hooks/usePublicStats';
+import { roundDownForMoreThan } from '../services/statsService';
 import { DOWNLOAD_SECTION_ID } from '../services/appStores';
 import LeadForm from './LeadForm';
 import StoreBadges from './StoreBadges';
 
 const Hero: React.FC = () => {
   const { t } = useTranslation();
+  const stats = usePublicStats();
   const { os, downloadHref } = useAppDownload();
 
   return (
@@ -99,26 +102,18 @@ const Hero: React.FC = () => {
               <StoreBadges className="justify-center lg:justify-start" />
             </div>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 sm:gap-x-10 gap-y-4 pt-4 opacity-70">
-              <div className="flex flex-col">
-                <span className="text-3xl font-black text-emerald-900">{t('hero.stat_offline_value')}</span>
-                <span className="text-xs uppercase tracking-widest font-bold text-gray-400">{t('hero.stat_offline')}</span>
-              </div>
-              <div className="w-px h-10 bg-gray-200"></div>
-              <div className="flex flex-col">
-                <span className="text-3xl font-black text-emerald-900">+280</span>
-                <span className="text-xs uppercase tracking-widest font-bold text-gray-400">{t('hero.stat_producers')}</span>
-              </div>
-              <div className="w-px h-10 bg-gray-200"></div>
-              <div className="flex flex-col">
-                <span className="text-3xl font-black text-emerald-900">+70</span>
-                <span className="text-xs uppercase tracking-widest font-bold text-gray-400">{t('hero.stat_with_cattle')}</span>
-              </div>
-              <div className="w-px h-10 bg-gray-200"></div>
-              <div className="flex flex-col">
-                <span className="text-3xl font-black text-emerald-900">+180</span>
-                <span className="text-xs uppercase tracking-widest font-bold text-gray-400">{t('hero.stat_active')}</span>
-              </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-5 pt-4 opacity-70 text-center lg:text-left">
+              {[
+                { value: t('hero.stat_offline_value'), label: t('hero.stat_offline') },
+                { value: `+${roundDownForMoreThan(stats.registrados)}`, label: t('hero.stat_producers') },
+                { value: `+${roundDownForMoreThan(stats.animales)}`, label: t('hero.stat_animals') },
+                { value: String(stats.paises), label: t('hero.stat_countries') },
+              ].map((stat) => (
+                <div key={stat.label} className="flex flex-col gap-1">
+                  <span className="text-2xl sm:text-3xl font-black text-emerald-900">{stat.value}</span>
+                  <span className="text-[10px] sm:text-xs leading-tight uppercase tracking-wider font-bold text-gray-400">{stat.label}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>

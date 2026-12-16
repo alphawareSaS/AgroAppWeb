@@ -40,6 +40,8 @@ interface PlanRow {
   aiQuestions: string;
   /** PDF, gráficas de peso y CSV de finanzas (plan_limits.feature_*). */
   reports: boolean;
+  /** Lector de chips y báscula por Bluetooth, pesaje en manga (plan_limits.feature_equipos_bluetooth). */
+  equipment: boolean;
   /** Precio anual en COP; 0 = gratis, null = cotización. Solo se cobra anual. */
   annualCop: number | null;
   featured?: boolean;
@@ -47,12 +49,12 @@ interface PlanRow {
 
 // Mismos valores que plan_templates y plan_limits en la BD de GanIA (planes por cuenta, 16 dic 2026).
 const PLAN_ROWS: PlanRow[] = [
-  { key: 'free', animals: '30', farms: '1', users: '1', crops: '3', birdLots: '1', aiQuestions: '5', reports: false, annualCop: 0 },
-  { key: 'basic', animals: '250', farms: '2', users: '3', crops: '5', birdLots: '3', aiQuestions: '50', reports: true, annualCop: 199000 },
-  { key: 'finca', animals: '1.000', farms: '5', users: '6', crops: '7', birdLots: '10', aiQuestions: '150', reports: true, annualCop: 399000, featured: true },
-  { key: 'pro', animals: '3.000', farms: '10', users: '10', crops: '10', birdLots: '20', aiQuestions: '400', reports: true, annualCop: 699000 },
-  { key: 'hacienda', animals: '8.000', farms: '20', users: '20', crops: '15', birdLots: '40', aiQuestions: '1.000', reports: true, annualCop: 1499000 },
-  { key: 'corporate', animals: 'Ilimitado', farms: 'Ilimitado', users: 'Ilimitado', crops: 'Ilimitado', birdLots: 'Ilimitado', aiQuestions: 'Ilimitado', reports: true, annualCop: null },
+  { key: 'free', animals: '30', farms: '1', users: '1', crops: '3', birdLots: '1', aiQuestions: '5', reports: false, equipment: false, annualCop: 0 },
+  { key: 'basic', animals: '250', farms: '2', users: '3', crops: '5', birdLots: '3', aiQuestions: '50', reports: true, equipment: true, annualCop: 199000 },
+  { key: 'finca', animals: '1.000', farms: '5', users: '6', crops: '7', birdLots: '10', aiQuestions: '150', reports: true, equipment: true, annualCop: 399000, featured: true },
+  { key: 'pro', animals: '3.000', farms: '10', users: '10', crops: '10', birdLots: '20', aiQuestions: '400', reports: true, equipment: true, annualCop: 699000 },
+  { key: 'hacienda', animals: '8.000', farms: '20', users: '20', crops: '15', birdLots: '40', aiQuestions: '1.000', reports: true, equipment: true, annualCop: 1499000 },
+  { key: 'corporate', animals: 'Ilimitado', farms: 'Ilimitado', users: 'Ilimitado', crops: 'Ilimitado', birdLots: 'Ilimitado', aiQuestions: 'Ilimitado', reports: true, equipment: true, annualCop: null },
 ];
 
 const formatCop = (value: number) => `$${Math.round(value).toLocaleString('es-CO')}`;
@@ -118,7 +120,7 @@ const Plans: React.FC = () => {
         </div>
 
         <div className="overflow-x-auto rounded-3xl border border-gray-200 bg-white shadow-sm">
-          <table className="w-full min-w-[900px] text-left">
+          <table className="w-full min-w-[1000px] text-left">
             <thead>
               <tr className="bg-emerald-950 text-white">
                 <th className="py-4 px-4 sm:px-6 font-black text-sm">{t('plans.col_plan')}</th>
@@ -129,6 +131,7 @@ const Plans: React.FC = () => {
                 <th className="py-4 px-4 sm:px-6 font-black text-sm">{t('plans.col_birds')}</th>
                 <th className="py-4 px-4 sm:px-6 font-black text-sm">{t('plans.col_ai')}</th>
                 <th className="py-4 px-4 sm:px-6 font-black text-sm">{t('plans.col_reports')}</th>
+                <th className="py-4 px-4 sm:px-6 font-black text-sm">{t('plans.col_equipment')}</th>
                 <th className="py-4 px-4 sm:px-6 font-black text-sm">{t('plans.col_annual')} ({currency})</th>
                 <th className="py-4 px-4 sm:px-6 font-black text-sm">{t('plans.col_monthly')}</th>
               </tr>
@@ -160,6 +163,13 @@ const Plans: React.FC = () => {
                       <span className="text-gray-400" aria-label={t('plans.not_included')}>—</span>
                     )}
                   </td>
+                  <td className="py-4 px-4 sm:px-6 font-bold">
+                    {row.equipment ? (
+                      <span className="text-emerald-700" aria-label={t('plans.included')}>✓</span>
+                    ) : (
+                      <span className="text-gray-400" aria-label={t('plans.not_included')}>—</span>
+                    )}
+                  </td>
                   <td className="py-4 px-4 sm:px-6 text-gray-900 font-bold">
                     {row.annualCop === null ? t('plans.quote') : row.annualCop === 0 ? t('plans.free_price') : formatAnnual(row.annualCop, currency)}
                   </td>
@@ -179,6 +189,7 @@ const Plans: React.FC = () => {
           <p>{t('plans.note_farm_data')}</p>
           <p>{t('plans.note_ai')}</p>
           <p>{t('plans.note_reports')}</p>
+          <p>{t('plans.note_equipment')}</p>
           <p>{t('plans.note_hectares')}</p>
           <p>{t('plans.note_birds')}</p>
         </div>
